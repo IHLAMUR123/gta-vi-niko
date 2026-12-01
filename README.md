@@ -139,6 +139,15 @@ python tools/build_payload.py --original <clean packs.rpf> --patched <patched pa
 
 Run the install and uninstall test on a copy of the clean archive after every payload change.
 
+## Credits
+
+Reference material used during development:
+
+- [rorodev6/Mod-Characters](https://github.com/rorodev6/Mod-Characters) for character mod work.
+- [Ahmet-Dedeler/awesome-gta6-reverse-engineering](https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering) for GTA VI reverse engineering notes.
+
+These projects are not part of this installer and are not required to use it.
+
 ## License
 
 - The scripts, tools and documentation are released under the [MIT License](LICENSE).
@@ -150,3 +159,25 @@ Run the install and uninstall test on a copy of the clean archive after every pa
 This repository does not contain the game, the original archive or extracted game assets. The payload contains modified bytes from the game's archive, so use it only with a legally owned copy of the game. Do not use it online.
 
 This project is not affiliated with or endorsed by Rockstar Games or Take-Two Interactive.
+
+## Donations
+
+If you want to support the project, you can send crypto to one of the addresses below. Send only on the network shown; a transfer on a different network can be lost. Check the address in your wallet before you confirm.
+
+**BNB Smart Chain (BEP-20)**
+
+```text
+0xA5e287d11ba5677606e0Ab9251efDc48C5D67e05
+```
+
+**Solana**
+
+```text
+CBwx1bpGdbvPNrCm25Jg46jv7SEJb9MDHNoqNEKj4jBu
+```
+
+**Bitcoin**
+
+```text
+bc1qhk85agcl5h3j84dxmqgyhx7067ppzhz99r834u
+```

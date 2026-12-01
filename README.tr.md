@@ -134,6 +134,15 @@ python tools/build_payload.py --original <temiz packs.rpf> --patched <yamalı pa
 
 Yama verisi her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopyası üzerinde yapın.
 
+## Teşekkürler
+
+Geliştirme sırasında başvurulan kaynaklar:
+
+- [rorodev6/Mod-Characters](https://github.com/rorodev6/Mod-Characters) karakter modu çalışmaları için.
+- [Ahmet-Dedeler/awesome-gta6-reverse-engineering](https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering) GTA VI tersine mühendislik notları için.
+
+Bu projeler yükleyicinin parçası değildir ve kurulum için gerekli değildir.
+
 ## Lisans
 
 - Betikler, araçlar ve dokümantasyon [MIT Lisansı](LICENSE) ile yayınlanır.
@@ -145,3 +154,25 @@ Yama verisi her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir 
 Bu depoda oyun, orijinal arşiv ya da çıkarılmış oyun varlıkları bulunmaz. Yama verisi, oyunun arşivinden değiştirilmiş baytlar içerir; bu yüzden yalnızca yasal olarak sahip olduğunuz bir oyun kopyasıyla kullanın. Çevrimiçi modda kullanmayın.
 
 Bu proje Rockstar Games veya Take-Two Interactive ile bağlantılı değildir ve bu şirketler tarafından onaylanmamıştır.
+
+## Bağış
+
+Projeyi desteklemek isterseniz aşağıdaki adreslerden birine kripto gönderebilirsiniz. Yalnızca belirtilen ağ üzerinden gönderin; farklı bir ağdan yapılan transfer kaybolabilir. Onaylamadan önce adresi cüzdanınızda kontrol edin.
+
+**BNB Smart Chain (BEP-20)**
+
+```text
+0xA5e287d11ba5677606e0Ab9251efDc48C5D67e05
+```
+
+**Solana**
+
+```text
+CBwx1bpGdbvPNrCm25Jg46jv7SEJb9MDHNoqNEKj4jBu
+```
+
+**Bitcoin**
+
+```text
+bc1qhk85agcl5h3j84dxmqgyhx7067ppzhz99r834u
+```
