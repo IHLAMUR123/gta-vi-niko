@@ -112,7 +112,7 @@ def main():
         "scope": [
             "head",
             "face",
-            "skin",
+            "face_skin",
             "hair",
             "beard",
             "brows",

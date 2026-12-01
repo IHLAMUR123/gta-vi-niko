@@ -19,7 +19,7 @@ Installed appearance:
 
 - head
 - face
-- skin
+- face skin
 - hair
 - beard
 - brows
