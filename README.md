@@ -22,16 +22,17 @@ Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, f
 ## Screenshots
 
 <p align="center">
-  <img src="assets/screenshot-close.jpg" alt="Close-up of Niko Bellic's face in GTA VI" width="820">
+  <img src="assets/screenshot-close.jpg" alt="Niko Bellic standing on a dock in GTA VI" width="820">
 </p>
 
-<p align="center"><i>Taken in game with the patch installed. The clothing is the game's own; only the head, face and hair were replaced.</i></p>
+<p align="center"><i>Taken in game with the patch installed. The clothing is the game's own; only the head, face and hair were replaced.</i><br>
+<i>Photo: @Txn#8413</i></p>
 
 <p align="center">
   <img src="assets/preview.gif" alt="Twelve frames of Niko Bellic in the GTA VI photo mode" width="460">
 </p>
 
-<p align="center"><i>Photo mode in the same session, twelve frames.</i></p>
+<p align="center"><i>Photo mode, twelve frames.</i></p>
 
 ## What changes
 
@@ -134,7 +135,7 @@ assets/
   logo.svg           Project logo (CC0)
   LICENSE            License for the logo
   social-preview.png Social preview image for GitHub
-  screenshot-close.jpg  In-game screenshot, close-up
+  screenshot-close.jpg  In-game screenshot (photo: @Txn#8413)
   preview.gif        Twelve photo-mode frames, used in this README
 payload/
   manifest.json      Archive hashes, patch boundaries and block hashes

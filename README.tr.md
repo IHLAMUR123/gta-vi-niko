@@ -22,16 +22,17 @@ Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böyl
 ## Ekran görüntüleri
 
 <p align="center">
-  <img src="assets/screenshot-close.jpg" alt="GTA VI içinde Niko Bellic'in yüzünün yakın görüntüsü" width="820">
+  <img src="assets/screenshot-close.jpg" alt="GTA VI içinde iskelede duran Niko Bellic" width="820">
 </p>
 
-<p align="center"><i>Yama kuruluyken oyun içinde alındı. Kıyafet oyunun kendi kıyafeti; sadece kafa, yüz ve saç değiştirildi.</i></p>
+<p align="center"><i>Yama kuruluyken oyun içinde alındı. Kıyafet oyunun kendi kıyafeti; sadece kafa, yüz ve saç değiştirildi.</i><br>
+<i>Fotoğraf: @Txn#8413</i></p>
 
 <p align="center">
   <img src="assets/preview.gif" alt="GTA VI fotoğraf modunda Niko Bellic'ten on iki kare" width="460">
 </p>
 
-<p align="center"><i>Aynı oturumdan fotoğraf modu, on iki kare.</i></p>
+<p align="center"><i>Fotoğraf modu, on iki kare.</i></p>
 
 ## Neyi değiştirir
 
@@ -133,7 +134,7 @@ assets/
   logo.svg           Proje logosu (CC0)
   LICENSE            Logonun lisansı
   social-preview.png GitHub sosyal önizleme görseli
-  screenshot-close.jpg  Oyun içi ekran görüntüsü, yakın plan
+  screenshot-close.jpg  Oyun içi ekran görüntüsü (fotoğraf: @Txn#8413)
   preview.gif        Fotoğraf modundan on iki kare, README'de kullanılıyor
 payload/
   manifest.json      Arşiv hash'leri, yama sınırları ve blok hash'leri
