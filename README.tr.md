@@ -136,6 +136,12 @@ python tools/build_payload.py --original <temiz packs.rpf> --patched <yamalı pa
 
 Yama verisi her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopyası üzerinde yapın.
 
+## İletişim
+
+Discord: `IHLAMUR_123`
+
+Hata ve öneriler için GitHub'da issue açabilirsiniz.
+
 ## Teşekkürler
 
 Geliştirme sırasında başvurulan kaynaklar:

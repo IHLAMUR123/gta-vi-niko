@@ -141,6 +141,12 @@ python tools/build_payload.py --original <clean packs.rpf> --patched <patched pa
 
 Run the install and uninstall test on a copy of the clean archive after every payload change.
 
+## Contact
+
+Discord: `IHLAMUR_123`
+
+For bugs and feature requests, open an issue on GitHub.
+
 ## Credits
 
 Reference material used during development:
