@@ -9,6 +9,9 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)](#gereksinimler)
 [![Installer](https://img.shields.io/badge/installer-Batch%20%2B%20PowerShell-5391FE)](#kurulum)
 [![Status](https://img.shields.io/badge/status-deneysel-orange)](#sınırlamalar)
+[![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.0.0-2dd4bf)](https://github.com/IHLAMUR123/gta-vi-niko/releases)
+[![Lisans](https://img.shields.io/badge/lisans-MIT-2dd4bf)](LICENSE)
+[![Diller](https://img.shields.io/badge/diller-8-2dd4bf)](#diller)
 
 Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böylece Niko'nun kafa, yüz, saç, sakal, kaş, kirpik, göz ve dişleri değişir. Kıyafetler, kıyafet kombinleri ve kayıt dosyaları değiştirilmez.
 

@@ -9,6 +9,9 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4)](#requirements)
 [![Installer](https://img.shields.io/badge/installer-Batch%20%2B%20PowerShell-5391FE)](#install)
 [![Status](https://img.shields.io/badge/status-experimental-orange)](#limitations)
+[![Version](https://img.shields.io/badge/version-1.0.0-2dd4bf)](https://github.com/IHLAMUR123/gta-vi-niko/releases)
+[![License](https://img.shields.io/badge/license-MIT-2dd4bf)](LICENSE)
+[![Languages](https://img.shields.io/badge/languages-8-2dd4bf)](#languages)
 
 Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, face, hair, beard, brows, lashes, eyes and teeth change. Clothing, wardrobe and save files are not touched.
 

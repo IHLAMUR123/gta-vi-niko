@@ -8,8 +8,8 @@ function Set-UiTags {
 function Write-Header {
     param([string]$Title)
     Write-Host ''
-    Write-Host ' GTA VI Niko Bellic Face Swapper ' -NoNewline -ForegroundColor White -BackgroundColor DarkCyan
-    Write-Host (' ' + $Title) -ForegroundColor White
+    Write-Host ' GTA VI Niko Bellic Face Swapper '
+    Write-Host (' ' + $Title)
     Write-Host (' ' + ('-' * 44)) -ForegroundColor DarkGray
     Write-Host ''
 }
