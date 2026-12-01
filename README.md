@@ -28,7 +28,7 @@ Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, f
 <p align="center"><i>Taken in game with the patch installed. The clothing is the game's own; only the head, face and hair were replaced.</i></p>
 
 <p align="center">
-  <img src="assets/preview.gif" alt="Twelve frames of Niko Bellic in the GTA VI photo mode" width="560">
+  <img src="assets/preview.gif" alt="Twelve frames of Niko Bellic in the GTA VI photo mode" width="460">
 </p>
 
 <p align="center"><i>Photo mode in the same session, twelve frames.</i></p>

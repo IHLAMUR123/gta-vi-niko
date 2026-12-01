@@ -28,7 +28,7 @@ Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böyl
 <p align="center"><i>Yama kuruluyken oyun içinde alındı. Kıyafet oyunun kendi kıyafeti; sadece kafa, yüz ve saç değiştirildi.</i></p>
 
 <p align="center">
-  <img src="assets/preview.gif" alt="GTA VI fotoğraf modunda Niko Bellic'ten on iki kare" width="560">
+  <img src="assets/preview.gif" alt="GTA VI fotoğraf modunda Niko Bellic'ten on iki kare" width="460">
 </p>
 
 <p align="center"><i>Aynı oturumdan fotoğraf modu, on iki kare.</i></p>
