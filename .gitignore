@@ -1,0 +1,9 @@
+*.rpf
+*.bak
+*.tmp
+*.log
+*.zip
+__pycache__/
+.venv/
+Thumbs.db
+.DS_Store

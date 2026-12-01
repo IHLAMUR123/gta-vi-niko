@@ -1,0 +1,110 @@
+{
+  "format": 1,
+  "mod": "niko-head",
+  "version": "1.0.0",
+  "scope": [
+    "head",
+    "face",
+    "skin",
+    "hair",
+    "beard",
+    "brows",
+    "lashes",
+    "eyes",
+    "teeth"
+  ],
+  "excluded": [
+    "clothing",
+    "wardrobe",
+    "accessories",
+    "save"
+  ],
+  "target": {
+    "game": "GTA VI Xbox",
+    "build": "v1.0.2.1",
+    "archive": "packs.rpf",
+    "size": 4798213264,
+    "original_sha256": "ed6c55c60112704f7e551cfbb2446f7f069bfd7caa1c257bc427595cf7434651",
+    "patched_sha256": "ce32c6218c801b0b1fe62a0cbe96ddcd7a5739ca47afe4aa7f89696c2b16c332"
+  },
+  "payload": {
+    "file": "ranges.bin",
+    "sha256": "319ad257a84e6785ac0ebe17ac161f83f8ea39d12f2134375d60c0e2409dc844",
+    "range_count": 9,
+    "changed_bytes": 415460
+  },
+  "ranges": [
+    {
+      "offset": 104849428,
+      "length": 276146,
+      "original_offset": 0,
+      "patched_offset": 276146,
+      "original_sha256": "96608bd8007c393eae924c8bd6f7b720afc223f09da208e152dff23fa2bd1b21",
+      "patched_sha256": "b2f38858d5b0798bd2453adb6a62b381572573012fc998aea7f4809386d9e53f"
+    },
+    {
+      "offset": 3368804435,
+      "length": 85923,
+      "original_offset": 552292,
+      "patched_offset": 638215,
+      "original_sha256": "922045a7d96feffb9da52a9a2215f367ba2b9e415b7140e2c0c0c26004c3464c",
+      "patched_sha256": "0070b6499bcc9af75fe5d6ebaf6325dde9063a56eaf9fd327a292ad6f81b82fd"
+    },
+    {
+      "offset": 3368894548,
+      "length": 2808,
+      "original_offset": 724138,
+      "patched_offset": 726946,
+      "original_sha256": "aa5e30197d9adc0ed866bc113943647372b934de87bd7f39ad79bda42e0fa09b",
+      "patched_sha256": "0e7d6467c56e293223f7655f21a47a342c948880f50db9eb9a058aabff47b446"
+    },
+    {
+      "offset": 4778420532,
+      "length": 12913,
+      "original_offset": 729754,
+      "patched_offset": 742667,
+      "original_sha256": "5df92d68be14c7689dcdf88eb008ce5afd3be7df4ac21f1c886b72ecdbed049f",
+      "patched_sha256": "299adcc87ba823706486531391234305c1cbdce63bb40109408ec120f0aefde7"
+    },
+    {
+      "offset": 4778498243,
+      "length": 9308,
+      "original_offset": 755580,
+      "patched_offset": 764888,
+      "original_sha256": "7a4feb961dacb3418570a712f89d9c4af5e03619991ee5ad4678011181ac1269",
+      "patched_sha256": "a651324adb3a1aeb2744f4db7c16e087e72a2c4752540052294387bc326a6c6b"
+    },
+    {
+      "offset": 4778555218,
+      "length": 3501,
+      "original_offset": 774196,
+      "patched_offset": 777697,
+      "original_sha256": "ab28416eeddc15a070bb0a4f56a5cc836d415ad059578d12d3913503d61d4e4a",
+      "patched_sha256": "a6b1444d99e85765e1f64203bd8df3664d43ede3f6f456a38c0a68c8b98c3e55"
+    },
+    {
+      "offset": 4778589250,
+      "length": 8137,
+      "original_offset": 781198,
+      "patched_offset": 789335,
+      "original_sha256": "ac5ee82e597503f6dfde345a3d5a648546c55b5f1fd250310c74e25aa7121db7",
+      "patched_sha256": "b9caf45813278c146459c97e9c895206b172268deb690350f4467fff1f7d8792"
+    },
+    {
+      "offset": 4778636914,
+      "length": 5506,
+      "original_offset": 797472,
+      "patched_offset": 802978,
+      "original_sha256": "4d20a5bfc51f785d03aac304fbe3032294b2bc0b1769f7f3a7784f246193399d",
+      "patched_sha256": "ff71ab3f6e654f87e90e998d2f682021712b79ec45fb6f1ea0aaf89eba304213"
+    },
+    {
+      "offset": 4779073716,
+      "length": 11218,
+      "original_offset": 808484,
+      "patched_offset": 819702,
+      "original_sha256": "2c90a254da00e168fa806a21f44adb030c05bf27271df61b11e3040771be5e7e",
+      "patched_sha256": "3a4f0f78896bc8bdadf04df7b08974424120827a3d818fa060652db9ab72b81a"
+    }
+  ]
+}
