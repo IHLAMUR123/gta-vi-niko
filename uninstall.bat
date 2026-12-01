@@ -4,8 +4,6 @@ setlocal
 cd /d "%~dp0"
 
 cls
-type "%~dp0tools\banner.txt"
-echo.
 echo  UNINSTALL
 echo  ---------
 echo  This restores the original packs.rpf in your GTA VI game folder.

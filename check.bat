@@ -4,8 +4,6 @@ setlocal
 cd /d "%~dp0"
 
 cls
-type "%~dp0tools\banner.txt"
-echo.
 echo  CHECK
 echo  -----
 echo  Read-only. Nothing will be changed.

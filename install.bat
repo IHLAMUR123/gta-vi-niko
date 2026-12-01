@@ -4,8 +4,6 @@ setlocal
 cd /d "%~dp0"
 
 cls
-type "%~dp0tools\banner.txt"
-echo.
 echo  INSTALL
 echo  -------
 echo  This patches packs.rpf in your GTA VI game folder.
