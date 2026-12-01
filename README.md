@@ -19,6 +19,18 @@
 
 Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, face, hair, beard, brows, lashes, eyes and teeth change. Clothing, wardrobe and save files are not touched.
 
+## Screenshots
+
+<p align="center">
+  <img src="assets/screenshot-front.jpg" alt="Niko Bellic standing on a porch in GTA VI" width="820">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-close.jpg" alt="Close-up of Niko Bellic's face in GTA VI" width="820">
+</p>
+
+<p align="center"><i>Taken in game with the patch installed. The clothing is the game's own; only the head, face and hair were replaced.</i></p>
+
 ## What changes
 
 | Included | Not changed |
@@ -119,6 +131,9 @@ README.tr.md         Turkish documentation
 assets/
   logo.svg           Project logo (CC0)
   LICENSE            License for the logo
+  social-preview.png Social preview image for GitHub
+  screenshot-front.jpg  In-game screenshot, full view
+  screenshot-close.jpg  In-game screenshot, close-up
 payload/
   manifest.json      Archive hashes, patch boundaries and block hashes
   ranges.bin         The 9 patched blocks, original and patched bytes

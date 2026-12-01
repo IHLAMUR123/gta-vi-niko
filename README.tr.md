@@ -19,6 +19,18 @@
 
 Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böylece Niko'nun kafa, yüz, saç, sakal, kaş, kirpik, göz ve dişleri değişir. Kıyafetler, kıyafet kombinleri ve kayıt dosyaları değiştirilmez.
 
+## Ekran görüntüleri
+
+<p align="center">
+  <img src="assets/screenshot-front.jpg" alt="GTA VI içinde verandada duran Niko Bellic" width="820">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot-close.jpg" alt="GTA VI içinde Niko Bellic'in yüzünün yakın görüntüsü" width="820">
+</p>
+
+<p align="center"><i>Yama kuruluyken oyun içinde alındı. Kıyafet oyunun kendi kıyafeti; sadece kafa, yüz ve saç değiştirildi.</i></p>
+
 ## Neyi değiştirir
 
 | Değişen | Değişmeyen |
@@ -115,6 +127,12 @@ check.bat            Salt okunur durum kontrolü
 SUPPORTED.md         Desteklenen sürüm, hash'ler ve kapsam
 README.md            İngilizce dokümantasyon
 README.tr.md         Türkçe dokümantasyon
+assets/
+  logo.svg           Proje logosu (CC0)
+  LICENSE            Logonun lisansı
+  social-preview.png GitHub sosyal önizleme görseli
+  screenshot-front.jpg  Oyun içi ekran görüntüsü, geniş açı
+  screenshot-close.jpg  Oyun içi ekran görüntüsü, yakın plan
 payload/
   manifest.json      Arşiv hash'leri, yama sınırları ve blok hash'leri
   ranges.bin         9 yamalı blok; orijinal ve yamalı baytlar
