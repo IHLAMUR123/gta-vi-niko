@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="GTA VI Niko Swapper" width="480">
+  <img src="assets/logo.svg" alt="GTA VI Niko Bellic Face Swapper" width="480">
 </p>
 
-# GTA VI Niko Swapper
+# GTA VI Niko Bellic Face Swapper
 
 ### Replace Niko's head, face and hair in GTA VI (Xbox build v1.0.2.1) on PC with a Windows installer
 

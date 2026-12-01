@@ -1,5 +1,5 @@
 @echo off
-title GTA VI Niko Swapper - Install
+title GTA VI Niko Bellic Face Swapper - Install
 setlocal
 cd /d "%~dp0"
 chcp 65001 >nul

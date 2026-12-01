@@ -1,5 +1,5 @@
 @echo off
-title GTA VI Niko Swapper - Uninstall
+title GTA VI Niko Bellic Face Swapper - Uninstall
 setlocal
 cd /d "%~dp0"
 chcp 65001 >nul

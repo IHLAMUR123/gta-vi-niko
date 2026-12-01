@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="GTA VI Niko Swapper" width="480">
+  <img src="assets/logo.svg" alt="GTA VI Niko Bellic Face Swapper" width="480">
 </p>
 
-# GTA VI Niko Swapper
+# GTA VI Niko Bellic Face Swapper
 
 ### GTA VI (Xbox v1.0.2.1 PC) içinde Niko'nun kafa, yüz ve saçını Windows yükleyicisiyle değiştirin
 

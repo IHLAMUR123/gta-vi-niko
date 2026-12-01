@@ -66,7 +66,7 @@ function Select-Language {
     Write-Host ''
 
     for ($attempt = 1; $attempt -le 3; $attempt++) {
-        $answer = (Read-Host '  Language (0-8)').Trim()
+        $answer = (Read-Host '  Language (1-8)').Trim()
         $number = 0
         if ([int]::TryParse($answer, [ref]$number) -and $number -ge 1 -and $number -le $languageCodes.Count) {
             $code = $languageCodes[$number - 1]

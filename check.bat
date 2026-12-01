@@ -1,5 +1,5 @@
 @echo off
-title GTA VI Niko Swapper - Check
+title GTA VI Niko Bellic Face Swapper - Check
 setlocal
 cd /d "%~dp0"
 chcp 65001 >nul
