@@ -1,4 +1,8 @@
-# GTA VI Niko
+<p align="center">
+  <img src="assets/logo.svg" alt="GTA VI Niko Swapper" width="480">
+</p>
+
+# GTA VI Niko Swapper
 
 ### Replace Niko's head, face and hair in GTA VI (Xbox build v1.0.2.1) on PC with a Windows installer
 
@@ -21,6 +25,12 @@ Turkish documentation: [README.tr.md](README.tr.md)
 | | `victory.ini`, the launcher, cache and graphics settings |
 
 Body skin and body mesh are not part of version 1.0.0.
+
+## Languages
+
+The installer runs in English, Turkish, Spanish, German, French, Portuguese (Brazil), Italian and Russian. The first time you run it, it asks for a language and remembers your choice. To choose again, delete `language.txt` from `%LOCALAPPDATA%\gta-vi-niko`.
+
+The translations were written without a native-speaker review. If a message reads badly in your language, please open an issue.
 
 ## Requirements
 
@@ -98,8 +108,12 @@ install.bat          Install entry point
 uninstall.bat        Uninstall entry point
 check.bat            Read-only status check
 SUPPORTED.md         Supported build, hashes and scope
+LICENSE              MIT license for the scripts and documentation
 README.md            English documentation
 README.tr.md         Turkish documentation
+assets/
+  logo.svg           Project logo (CC0)
+  LICENSE            License for the logo
 payload/
   manifest.json      Archive hashes, patch boundaries and block hashes
   ranges.bin         The 9 patched blocks, original and patched bytes
@@ -108,6 +122,7 @@ tools/
   detect.ps1         Game folder, archive and disk checks
   verify.ps1         Manifest and payload validation
   ui.ps1             Console output
+  lang/              Interface messages, one JSON file per language
   build_payload.py   Rebuilds the payload from two archives (maintainers)
 ```
 
@@ -120,6 +135,12 @@ python tools/build_payload.py --original <clean packs.rpf> --patched <patched pa
 ```
 
 Run the install and uninstall test on a copy of the clean archive after every payload change.
+
+## License
+
+- The scripts, tools and documentation are released under the [MIT License](LICENSE).
+- The logo in `assets/` was created for this project and is released into the public domain under [CC0 1.0](assets/LICENSE).
+- `payload/ranges.bin` contains bytes taken from the game's archive. The MIT License does not cover them, and they remain subject to the rights of the game's owners.
 
 ## Legal
 

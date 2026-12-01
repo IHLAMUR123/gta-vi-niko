@@ -1,8 +1,15 @@
+$script:Tags = @{ ok = 'OK'; warn = 'WARN'; fail = 'FAIL' }
+
+function Set-UiTags {
+    param($Language)
+    $script:Tags = @{ ok = $Language.tag_ok; warn = $Language.tag_warn; fail = $Language.tag_fail }
+}
+
 function Write-Header {
     param([string]$Title)
     Write-Host ''
-    Write-Host ' GTA VI NIKO ' -NoNewline -ForegroundColor Black -BackgroundColor Yellow
-    Write-Host (' ' + $Title.ToUpperInvariant()) -ForegroundColor White
+    Write-Host ' GTA VI Niko Swapper ' -NoNewline -ForegroundColor Black -BackgroundColor Yellow
+    Write-Host (' ' + $Title) -ForegroundColor White
     Write-Host (' ' + ('-' * 44)) -ForegroundColor DarkGray
     Write-Host ''
 }
@@ -20,25 +27,25 @@ function Write-Detail {
 
 function Write-Ok {
     param([string]$Text)
-    Write-Host '    OK ' -NoNewline -ForegroundColor Green
+    Write-Host ('  {0,-6} ' -f $script:Tags.ok) -NoNewline -ForegroundColor Green
     Write-Host $Text
 }
 
 function Write-Warn {
     param([string]$Text)
-    Write-Host '  WARN ' -NoNewline -ForegroundColor Yellow
+    Write-Host ('  {0,-6} ' -f $script:Tags.warn) -NoNewline -ForegroundColor Yellow
     Write-Host $Text
 }
 
 function Write-Fail {
     param([string]$Text)
-    Write-Host '  FAIL ' -NoNewline -ForegroundColor Red
+    Write-Host ('  {0,-6} ' -f $script:Tags.fail) -NoNewline -ForegroundColor Red
     Write-Host $Text
 }
 
 function Write-Row {
     param([string]$Label, [string]$Value, [ConsoleColor]$Color = [ConsoleColor]::White)
-    Write-Host ('  {0,-12}' -f $Label) -NoNewline -ForegroundColor DarkGray
+    Write-Host ('  {0,-14}' -f $Label) -NoNewline -ForegroundColor DarkGray
     Write-Host $Value -ForegroundColor $Color
 }
 

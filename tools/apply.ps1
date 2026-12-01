@@ -1,11 +1,17 @@
 param(
     [ValidateSet('Install', 'Uninstall', 'Check')]
     [string]$Action = 'Install',
-    [string]$GameDir = ''
+    [string]$GameDir = '',
+    [string]$Language = ''
 )
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
+
+try {
+    [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+} catch {
+}
 
 . (Join-Path $PSScriptRoot 'ui.ps1')
 . (Join-Path $PSScriptRoot 'detect.ps1')
@@ -17,6 +23,8 @@ $payloadPath = Join-Path $root 'payload\ranges.bin'
 $dataDir = Join-Path $env:LOCALAPPDATA 'gta-vi-niko'
 $statePath = Join-Path $dataDir 'state.json'
 $logPath = Join-Path $dataDir 'install.log'
+$languagePath = Join-Path $dataDir 'language.txt'
+$languageCodes = @('en', 'tr', 'es', 'de', 'fr', 'pt', 'it', 'ru')
 
 New-Item -ItemType Directory -Force -Path $dataDir | Out-Null
 
@@ -27,6 +35,47 @@ function Write-Log {
         Add-Content -LiteralPath $logPath -Value $line -Encoding UTF8
     } catch {
     }
+}
+
+function Read-Language {
+    param([string]$Code)
+    return Get-Content -LiteralPath (Join-Path $PSScriptRoot "lang\$Code.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+
+function Select-Language {
+    param([string]$Requested)
+    if ($Requested) {
+        if ($languageCodes -notcontains $Requested) {
+            throw "Unknown language code: $Requested"
+        }
+        return $Requested
+    }
+    if (Test-Path -LiteralPath $languagePath -PathType Leaf) {
+        $saved = (Get-Content -LiteralPath $languagePath -Raw -Encoding UTF8).Trim()
+        if ($languageCodes -contains $saved) {
+            return $saved
+        }
+    }
+
+    Write-Host '  Choose a language'
+    Write-Host ''
+    for ($i = 0; $i -lt $languageCodes.Count; $i++) {
+        $name = (Read-Language $languageCodes[$i]).name
+        Write-Host ('  {0,2}  {1}' -f ($i + 1), $name)
+    }
+    Write-Host ''
+
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        $answer = (Read-Host '  Language (0-8)').Trim()
+        $number = 0
+        if ([int]::TryParse($answer, [ref]$number) -and $number -ge 1 -and $number -le $languageCodes.Count) {
+            $code = $languageCodes[$number - 1]
+            Set-Content -LiteralPath $languagePath -Value $code -Encoding ASCII
+            return $code
+        }
+        Write-Host ('  Type a number from 1 to {0}.' -f $languageCodes.Count) -ForegroundColor Yellow
+    }
+    return 'en'
 }
 
 function Save-State {
@@ -61,7 +110,7 @@ function Restore-ArchiveRanges {
         foreach ($range in @($Manifest.ranges)) {
             $original = Get-RangeBytes $Payload ([int64]$range.original_offset) ([int64]$range.length)
             if ((Get-BytesSha256 $original) -ne $range.original_sha256) {
-                throw 'Original payload range is corrupt.'
+                throw $T.fail_original_corrupt
             }
             $stream.Position = [int64]$range.offset
             $stream.Write($original, 0, $original.Length)
@@ -75,13 +124,13 @@ function Restore-ArchiveRanges {
 function Assert-Archive {
     param([string]$ArchivePath, $Manifest)
     if (-not (Test-Path -LiteralPath $ArchivePath -PathType Leaf)) {
-        throw 'packs.rpf was not found in this folder.'
+        throw $T.fail_not_found
     }
     if ((Get-Item -LiteralPath $ArchivePath).Length -ne [int64]$Manifest.target.size) {
-        throw 'packs.rpf size does not match the supported build.'
+        throw $T.fail_size
     }
     if (-not (Test-ArchiveWritable $ArchivePath)) {
-        throw 'packs.rpf is locked. Close the game and try again.'
+        throw $T.fail_locked
     }
 }
 
@@ -91,36 +140,36 @@ function Recover-Incomplete {
     if ($null -eq $prior -or $prior.Archive -ne $ArchivePath -or $prior.Status -notin @('installing', 'uninstalling')) {
         return
     }
-    Write-Warn 'A previous run did not finish. Restoring a known state first.'
+    Write-Warn $T.warn_previous
     Write-Log 'recovering previous incomplete operation'
     Restore-ArchiveRanges $ArchivePath $Manifest $Payload
     $sha = Get-FileSha256 $ArchivePath
     if ($sha -eq $Manifest.target.original_sha256) {
         Save-State 'clean' $ArchivePath
-        Write-Ok 'Restored to the clean build.'
+        Write-Ok $T.ok_recovered_clean
     } elseif ($sha -eq $Manifest.target.patched_sha256) {
         Save-State 'installed' $ArchivePath
-        Write-Ok 'Restored to the installed build.'
+        Write-Ok $T.ok_recovered_installed
     } else {
-        throw 'Recovery could not verify the archive. No further changes were made.'
+        throw $T.fail_recovery
     }
 }
 
 function Restore-AfterFailure {
     param([string]$ArchivePath, $Manifest, [byte[]]$Payload)
-    Write-Warn 'Restoring the original ranges.'
+    Write-Warn $T.warn_restoring
     try {
         Restore-ArchiveRanges $ArchivePath $Manifest $Payload
         if ((Get-FileSha256 $ArchivePath) -eq $Manifest.target.original_sha256) {
             Save-State 'clean' $ArchivePath
-            Write-Ok 'Archive restored to the clean build.'
+            Write-Ok $T.ok_archive_restored
         } else {
             Save-State 'error' $ArchivePath
-            Write-Fail 'Restore could not be verified. See the log.'
+            Write-Fail $T.fail_restore_unverified
         }
     } catch {
         Save-State 'error' $ArchivePath
-        Write-Fail "Restore failed: $($_.Exception.Message)"
+        Write-Fail ($T.fail_restore -f $_.Exception.Message)
         Write-Log "restore failed: $($_.Exception.Message)"
     }
 }
@@ -129,31 +178,30 @@ function Install-Patch {
     param([string]$GameFolder, $Manifest, [byte[]]$Payload)
     $archive = Join-Path $GameFolder 'packs.rpf'
 
-    Write-Step 2 4 'Checking archive'
+    Write-Step 2 4 $T.step_archive
     Assert-Archive $archive $Manifest
     Recover-Incomplete $archive $Manifest $Payload
 
     $sha = Get-FileSha256 $archive
     if ($sha -eq $Manifest.target.patched_sha256) {
-        Write-Ok 'Already installed.'
-        Write-Footer 'Nothing to do. The mod is already in place.' Green
+        Write-Ok $T.ok_already_installed
+        Write-Footer $T.footer_already_installed Green
         return 0
     }
     if ($sha -ne $Manifest.target.original_sha256) {
-        throw "Unsupported archive. Expected clean SHA $($Manifest.target.original_sha256), found $sha."
+        throw ($T.fail_unsupported -f $Manifest.target.original_sha256, $sha)
     }
-    Write-Ok 'Clean build detected.'
+    Write-Ok $T.ok_clean
 
-    $free = Get-FreeBytes $archive
-    if ($free -lt ([int64]$Payload.Length + 32MB)) {
-        throw 'Not enough free disk space.'
+    if ((Get-FreeBytes $archive) -lt ([int64]$Payload.Length + 32MB)) {
+        throw $T.fail_space
     }
     $statuses = @(Get-RangeStatus $archive $Manifest $Payload)
     if (@($statuses | Where-Object { $_ -ne 'Original' }).Count -gt 0) {
-        throw 'Archive ranges do not match the supported clean build.'
+        throw $T.fail_ranges
     }
 
-    Write-Step 3 4 'Writing patch'
+    Write-Step 3 4 $T.step_write
     Save-State 'installing' $archive
     try {
         $stream = [System.IO.File]::Open($archive, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
@@ -161,7 +209,7 @@ function Install-Patch {
             foreach ($range in @($Manifest.ranges)) {
                 $patch = Get-RangeBytes $Payload ([int64]$range.patched_offset) ([int64]$range.length)
                 if ((Get-BytesSha256 $patch) -ne $range.patched_sha256) {
-                    throw 'Patched payload range is corrupt.'
+                    throw $T.fail_patch_corrupt
                 }
                 $stream.Position = [int64]$range.offset
                 $stream.Write($patch, 0, $patch.Length)
@@ -170,16 +218,16 @@ function Install-Patch {
         } finally {
             $stream.Dispose()
         }
-        Write-Ok "$(@($Manifest.ranges).Count) ranges written."
+        Write-Ok ($T.ok_written -f @($Manifest.ranges).Count)
 
-        Write-Step 4 4 'Verifying'
+        Write-Step 4 4 $T.step_verify
         if ((Get-FileSha256 $archive) -ne $Manifest.target.patched_sha256) {
-            throw 'Final archive hash mismatch.'
+            throw $T.fail_final
         }
-        Write-Ok 'Archive hash matches the installed build.'
+        Write-Ok $T.ok_hash_installed
         Save-State 'installed' $archive
         Write-Log 'installed successfully'
-        Write-Footer 'Installed. Start the game with your usual launcher.' Green
+        Write-Footer $T.footer_installed Green
         return 0
     } catch {
         Write-Fail $_.Exception.Message
@@ -193,41 +241,41 @@ function Uninstall-Patch {
     param([string]$GameFolder, $Manifest, [byte[]]$Payload)
     $archive = Join-Path $GameFolder 'packs.rpf'
 
-    Write-Step 2 4 'Checking archive'
+    Write-Step 2 4 $T.step_archive
     Assert-Archive $archive $Manifest
     Recover-Incomplete $archive $Manifest $Payload
 
     $sha = Get-FileSha256 $archive
     if ($sha -eq $Manifest.target.original_sha256) {
-        Write-Ok 'Already the clean build.'
-        Write-Footer 'Nothing to do. The original head and hair are in place.' Green
+        Write-Ok $T.ok_already_clean
+        Write-Footer $T.footer_already_clean Green
         return 0
     }
     if ($sha -ne $Manifest.target.patched_sha256) {
         $statuses = @(Get-RangeStatus $archive $Manifest $Payload)
         if ($statuses -contains 'Unknown') {
-            throw 'Archive contains unknown changes. No changes were made.'
+            throw $T.fail_unknown_changes
         }
         if ($statuses -notcontains 'Patched') {
-            throw 'Archive is not the supported build. No changes were made.'
+            throw $T.fail_not_supported
         }
     }
-    Write-Ok 'Installed build detected.'
+    Write-Ok $T.ok_installed_detected
 
-    Write-Step 3 4 'Restoring original ranges'
+    Write-Step 3 4 $T.step_restore
     Save-State 'uninstalling' $archive
     try {
         Restore-ArchiveRanges $archive $Manifest $Payload
-        Write-Ok "$(@($Manifest.ranges).Count) ranges restored."
+        Write-Ok ($T.ok_restored -f @($Manifest.ranges).Count)
 
-        Write-Step 4 4 'Verifying'
+        Write-Step 4 4 $T.step_verify
         if ((Get-FileSha256 $archive) -ne $Manifest.target.original_sha256) {
-            throw 'Final archive hash mismatch.'
+            throw $T.fail_final
         }
-        Write-Ok 'Archive hash matches the clean build.'
+        Write-Ok $T.ok_hash_clean
         Save-State 'clean' $archive
         Write-Log 'uninstalled successfully'
-        Write-Footer 'Uninstalled. The original head and hair are back.' Green
+        Write-Footer $T.footer_uninstalled Green
         return 0
     } catch {
         Save-State 'error' $archive
@@ -241,52 +289,58 @@ function Show-Check {
     param([string]$GameFolder, $Manifest, [byte[]]$Payload)
     $archive = Join-Path $GameFolder 'packs.rpf'
     $length = (Get-Item -LiteralPath $archive).Length
-    Write-Row 'Game folder' $GameFolder
-    Write-Row 'Archive' $archive
-    Write-Row 'Size' ('{0:N0} bytes' -f $length)
-    Write-Row 'Writable' ((Test-ArchiveWritable $archive).ToString())
-    Write-Row 'Free space' ('{0:N1} GB' -f ((Get-FreeBytes $archive) / 1GB))
+    Write-Row $T.row_game $GameFolder
+    Write-Row $T.row_archive $archive
+    Write-Row $T.row_size (('{0:N0} ' -f $length) + $T.bytes)
+    Write-Row $T.row_writable $(if (Test-ArchiveWritable $archive) { $T.yes } else { $T.no })
+    Write-Row $T.row_free ('{0:N1} GB' -f ((Get-FreeBytes $archive) / 1GB))
 
     if ($length -ne [int64]$Manifest.target.size) {
-        Write-Row 'State' 'Unsupported size' Red
-        Write-Footer 'This is not the supported build. Nothing was checked or changed.' Red
+        Write-Row $T.row_state $T.state_unsupported Red
+        Write-Footer $T.footer_unsupported Red
         return 0
     }
 
     $sha = Get-FileSha256 $archive
-    Write-Row 'SHA-256' $sha
+    Write-Row $T.row_sha $sha
     if ($sha -eq $Manifest.target.original_sha256) {
-        Write-Row 'State' 'Clean' White
+        Write-Row $T.row_state $T.state_clean White
     } elseif ($sha -eq $Manifest.target.patched_sha256) {
-        Write-Row 'State' 'Installed' Green
+        Write-Row $T.row_state $T.state_installed Green
     } else {
-        Write-Row 'State' 'Unknown' Yellow
+        Write-Row $T.row_state $T.state_unknown Yellow
     }
 
     $statuses = @(Get-RangeStatus $archive $Manifest $Payload)
     $original = @($statuses | Where-Object { $_ -eq 'Original' }).Count
     $patched = @($statuses | Where-Object { $_ -eq 'Patched' }).Count
     $unknown = @($statuses | Where-Object { $_ -eq 'Unknown' }).Count
-    Write-Row 'Ranges' ("original $original, patched $patched, unknown $unknown")
-    Write-Footer 'Check finished. Nothing was changed.' Cyan
+    Write-Row $T.row_ranges ($T.ranges_value -f $original, $patched, $unknown)
+    Write-Footer $T.footer_check Cyan
     return 0
 }
 
+$exitCode = 1
 try {
-    $title = switch ($Action) {
-        'Install' { 'install' }
-        'Uninstall' { 'uninstall' }
-        'Check' { 'check' }
-    }
-    Write-Header $title
+    $code = Select-Language $Language
+    $T = Read-Language $code
+    Set-UiTags $T
 
-    $manifest = Get-Manifest $manifestPath
-    $payload = Get-Payload $payloadPath $manifest
+    $titles = @{ Install = $T.title_install; Uninstall = $T.title_uninstall; Check = $T.title_check }
+    Write-Header $titles[$Action]
+
+    try {
+        $manifest = Get-Manifest $manifestPath
+        $payload = Get-Payload $payloadPath $manifest
+    } catch {
+        Write-Log "payload error: $($_.Exception.Message)"
+        throw $T.fail_payload
+    }
 
     if ($Action -ne 'Check') {
-        Write-Step 1 4 'Game folder'
+        Write-Step 1 4 $T.step_game
         if ([string]::IsNullOrWhiteSpace($GameDir)) {
-            Write-Detail 'Choose the folder in the window that opens.'
+            Write-Detail $T.choose_folder
         }
     }
     $game = Resolve-GameFolder $GameDir
@@ -294,14 +348,25 @@ try {
         Write-Detail $game
     }
 
-    switch ($Action) {
-        'Install' { exit (Install-Patch $game $manifest $payload) }
-        'Uninstall' { exit (Uninstall-Patch $game $manifest $payload) }
-        'Check' { exit (Show-Check $game $manifest $payload) }
+    $exitCode = switch ($Action) {
+        'Install' { Install-Patch $game $manifest $payload }
+        'Uninstall' { Uninstall-Patch $game $manifest $payload }
+        'Check' { Show-Check $game $manifest $payload }
     }
 } catch {
+    if ($null -eq $T) {
+        $T = Read-Language 'en'
+        Set-UiTags $T
+    }
     Write-Log "ERROR: $($_.Exception.Message)"
     Write-Fail $_.Exception.Message
-    Write-Footer "Stopped. Log: $logPath" Red
-    exit 1
+    Write-Footer ($T.fail_stopped -f $logPath) Red
+    $exitCode = 1
 }
+
+Write-Host ''
+Write-Host ('  ' + $T.close) -ForegroundColor DarkGray
+if (-not [Console]::IsInputRedirected) {
+    [void][Console]::ReadKey($true)
+}
+exit $exitCode

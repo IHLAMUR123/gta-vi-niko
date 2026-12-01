@@ -1,4 +1,8 @@
-# GTA VI Niko
+<p align="center">
+  <img src="assets/logo.svg" alt="GTA VI Niko Swapper" width="480">
+</p>
+
+# GTA VI Niko Swapper
 
 ### GTA VI (Xbox v1.0.2.1 PC) içinde Niko'nun kafa, yüz ve saçını Windows yükleyicisiyle değiştirin
 
@@ -21,6 +25,12 @@ Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böyl
 | | `victory.ini`, başlatıcı, önbellek ve grafik ayarları |
 
 Vücut derisi ve vücut ağı sürüm 1.0.0'a dahil değildir.
+
+## Diller
+
+Yükleyici İngilizce, Türkçe, İspanyolca, Almanca, Fransızca, Portekizce (Brezilya), İtalyanca ve Rusça çalışır. İlk çalıştırmada hangi dili kullanacağınızı sorar ve seçimi hatırlar. Tekrar seçmek için `%LOCALAPPDATA%\gta-vi-niko` klasöründeki `language.txt` dosyasını silin.
+
+Çeviriler ana dili konuşan biri tarafından gözden geçirilmedi. Mesajlardan biri dilinizde yanlış ya da garip geliyorsa lütfen bir issue açın.
 
 ## Gereksinimler
 
@@ -120,6 +130,12 @@ python tools/build_payload.py --original <temiz packs.rpf> --patched <yamalı pa
 ```
 
 Payload her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopyası üzerinde yapın.
+
+## Lisans
+
+- Betikler, araçlar ve dokümantasyon [MIT Lisansı](LICENSE) ile yayınlanır.
+- `assets/` klasöründeki logo bu proje için sıfırdan oluşturuldu ve [CC0 1.0](assets/LICENSE) ile kamu malıdır.
+- `payload/ranges.bin` oyunun arşivinden alınmış baytlar içerir. MIT lisansı bunları kapsamaz; oyun sahiplerinin haklarına tabidir.
 
 ## Yasal uyarı
 
