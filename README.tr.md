@@ -1,4 +1,8 @@
 <p align="center">
+  <a href="README.md">English</a> · <b>Türkçe</b>
+</p>
+
+<p align="center">
   <img src="assets/logo.svg" alt="GTA VI Niko Bellic Face Swapper" width="480">
 </p>
 
@@ -14,8 +18,6 @@
 [![Diller](https://img.shields.io/badge/diller-8-2dd4bf)](#diller)
 
 Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böylece Niko'nun kafa, yüz, saç, sakal, kaş, kirpik, göz ve dişleri değişir. Kıyafetler, kıyafet kombinleri ve kayıt dosyaları değiştirilmez.
-
-İngilizce dokümantasyon: [README.md](README.md)
 
 ## Neyi değiştirir
 

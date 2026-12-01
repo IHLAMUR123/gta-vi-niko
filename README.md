@@ -1,4 +1,8 @@
 <p align="center">
+  <b>English</b> · <a href="README.tr.md">Türkçe</a>
+</p>
+
+<p align="center">
   <img src="assets/logo.svg" alt="GTA VI Niko Bellic Face Swapper" width="480">
 </p>
 
@@ -14,8 +18,6 @@
 [![Languages](https://img.shields.io/badge/languages-8-2dd4bf)](#languages)
 
 Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, face, hair, beard, brows, lashes, eyes and teeth change. Clothing, wardrobe and save files are not touched.
-
-Turkish documentation: [README.tr.md](README.tr.md)
 
 ## What changes
 
