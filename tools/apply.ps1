@@ -236,6 +236,19 @@ function Uninstall {
 function Check {
     param([string]$GameFolder, $Manifest, [byte[]]$Payload)
     $archive = Join-Path $GameFolder 'packs.rpf'
+    $length = (Get-Item -LiteralPath $archive).Length
+    if ($length -ne [int64]$Manifest.target.size) {
+        Write-Host 'Niko Head'
+        Write-Host "Game folder : $GameFolder"
+        Write-Host "Archive     : $archive"
+        Write-Host "Size        : $length"
+        Write-Host 'State       : Unsupported size'
+        Write-Host 'Ranges      : not checked'
+        Write-Host "Writable    : $(Test-ArchiveWritable $archive)"
+        Write-Host "Free space  : $(Get-FreeBytes $archive)"
+        Write-Host 'Payload     : OK'
+        return 0
+    }
     $sha = Get-FileSha256 $archive
     if ($sha -eq $Manifest.target.original_sha256) {
         $state = 'Clean'
@@ -254,7 +267,7 @@ function Check {
     Write-Host 'Niko Head'
     Write-Host "Game folder : $GameFolder"
     Write-Host "Archive     : $archive"
-    Write-Host "Size        : $((Get-Item -LiteralPath $archive).Length)"
+    Write-Host "Size        : $length"
     Write-Host "SHA-256     : $sha"
     Write-Host "State       : $state"
     Write-Host "Ranges      : original=$original patched=$patched unknown=$unknown"
