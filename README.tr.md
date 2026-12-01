@@ -116,9 +116,9 @@ payload/
 tools/
   apply.ps1          Kurulum, kaldırma ve kontrol mantığı
   detect.ps1         Oyun klasörü, arşiv ve disk kontrolleri
-  verify.ps1         Manifest ve payload doğrulaması
+  verify.ps1         Manifest ve yama verisi doğrulaması
   ui.ps1             Konsol çıktısı
-  build_payload.py   İki arşivden payload'ı yeniden üretir (geliştiriciler için)
+  build_payload.py   İki arşivden yama verisini yeniden üretir (geliştiriciler için)
 ```
 
 ## Geliştiriciler
@@ -129,7 +129,7 @@ tools/
 python tools/build_payload.py --original <temiz packs.rpf> --patched <yamalı packs.rpf> --out payload --gap 4096
 ```
 
-Payload her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopyası üzerinde yapın.
+Yama verisi her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopyası üzerinde yapın.
 
 ## Lisans
 
@@ -139,6 +139,6 @@ Payload her değiştiğinde kurulum ve kaldırma testini temiz arşivin bir kopy
 
 ## Yasal uyarı
 
-Bu depoda oyun, orijinal arşiv ya da çıkarılmış oyun varlıkları bulunmaz. Payload, oyunun arşivinden değiştirilmiş baytlar içerir; bu yüzden yalnızca yasal olarak sahip olduğunuz bir oyun kopyasıyla kullanın. Çevrimiçi modda kullanmayın.
+Bu depoda oyun, orijinal arşiv ya da çıkarılmış oyun varlıkları bulunmaz. Yama verisi, oyunun arşivinden değiştirilmiş baytlar içerir; bu yüzden yalnızca yasal olarak sahip olduğunuz bir oyun kopyasıyla kullanın. Çevrimiçi modda kullanmayın.
 
 Bu proje Rockstar Games veya Take-Two Interactive ile bağlantılı değildir ve bu şirketler tarafından onaylanmamıştır.
