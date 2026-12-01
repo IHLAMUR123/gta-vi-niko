@@ -3,3 +3,7 @@
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+*.mp4 binary
+*.gif binary
+*.jpg binary
+*.png binary

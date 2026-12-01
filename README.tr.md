@@ -31,6 +31,12 @@ Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böyl
 
 <p align="center"><i>Yama kuruluyken oyun içinde alındı. Kıyafet oyunun kendi kıyafeti; sadece kafa, yüz ve saç değiştirildi.</i></p>
 
+<p align="center">
+  <a href="assets/niko-demo.mp4"><img src="assets/preview.gif" alt="GTA VI içinde başını çeviren Niko Bellic" width="520"></a>
+</p>
+
+<p align="center"><i>Aynı oturumdan birkaç saniye. 12 saniyelik klibe gitmek için resme tıklayın.</i></p>
+
 ## Neyi değiştirir
 
 | Değişen | Değişmeyen |
@@ -133,6 +139,8 @@ assets/
   social-preview.png GitHub sosyal önizleme görseli
   screenshot-front.jpg  Oyun içi ekran görüntüsü, geniş açı
   screenshot-close.jpg  Oyun içi ekran görüntüsü, yakın plan
+  preview.gif        README'de kullanılan hareketli önizleme
+  niko-demo.mp4      Yama kuruluyken çekilmiş 12 saniyelik klip
 payload/
   manifest.json      Arşiv hash'leri, yama sınırları ve blok hash'leri
   ranges.bin         9 yamalı blok; orijinal ve yamalı baytlar
