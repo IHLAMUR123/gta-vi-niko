@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-labelledby="title desc">
   <title id="title">GTA VI Niko Bellic Face Swapper</title>
-  <desc id="desc">Original logo: a yellow badge with a stylized N next to the project name.</desc>
-  <rect width="640" height="160" rx="16" fill="#14161c"/>
-  <circle cx="80" cy="80" r="52" fill="#f2c94c"/>
-  <path d="M56 110 V50 H66 L94 92 V50 H104 V110 H94 L66 68 V110 Z" fill="#14161c"/>
-  <text x="160" y="76" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#f2c94c">GTA VI Niko Bellic</text>
-  <text x="160" y="118" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#e8e6e1">Face Swapper</text>
+  <desc id="desc">Original logo: a turquoise badge with a stylized N next to the project name.</desc>
+  <rect width="640" height="160" rx="16" fill="#0b1f33"/>
+  <circle cx="80" cy="80" r="52" fill="#2dd4bf"/>
+  <path d="M56 110 V50 H66 L94 92 V50 H104 V110 H94 L66 68 V110 Z" fill="#0b1f33"/>
+  <text x="160" y="76" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#2dd4bf">GTA VI Niko Bellic</text>
+  <text x="160" y="118" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#cbd5e1">Face Swapper</text>
 </svg>
