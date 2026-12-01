@@ -1,5 +1,5 @@
 @echo off
-title Niko Head - Install
+title GTA VI Niko - Install
 setlocal
 cd /d "%~dp0"
 cls

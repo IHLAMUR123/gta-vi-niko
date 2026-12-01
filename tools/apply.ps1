@@ -14,7 +14,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $manifestPath = Join-Path $root 'payload\manifest.json'
 $payloadPath = Join-Path $root 'payload\ranges.bin'
-$dataDir = Join-Path $env:LOCALAPPDATA 'NikoHead'
+$dataDir = Join-Path $env:LOCALAPPDATA 'gta-vi-niko'
 $statePath = Join-Path $dataDir 'state.json'
 $logPath = Join-Path $dataDir 'install.log'
 

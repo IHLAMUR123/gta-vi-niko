@@ -1,5 +1,5 @@
 @echo off
-title Niko Head - Check
+title GTA VI Niko - Check
 setlocal
 cd /d "%~dp0"
 cls

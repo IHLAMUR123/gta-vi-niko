@@ -107,7 +107,7 @@ def main():
 
     manifest = {
         "format": 1,
-        "mod": "niko-head",
+        "mod": "gta-vi-niko",
         "version": "1.0.0",
         "scope": [
             "head",

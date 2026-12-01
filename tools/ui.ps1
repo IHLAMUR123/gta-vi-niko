@@ -1,7 +1,7 @@
 function Write-Header {
     param([string]$Title)
     Write-Host ''
-    Write-Host ' NIKO HEAD ' -NoNewline -ForegroundColor Black -BackgroundColor Yellow
+    Write-Host ' GTA VI NIKO ' -NoNewline -ForegroundColor Black -BackgroundColor Yellow
     Write-Host (' ' + $Title.ToUpperInvariant()) -ForegroundColor White
     Write-Host (' ' + ('-' * 44)) -ForegroundColor DarkGray
     Write-Host ''

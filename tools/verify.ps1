@@ -17,7 +17,7 @@ function Get-Manifest {
     if ($manifest.format -ne 1) {
         throw 'Unsupported manifest format.'
     }
-    if ($manifest.mod -ne 'niko-head') {
+    if ($manifest.mod -ne 'gta-vi-niko') {
         throw 'Unexpected mod name in manifest.'
     }
     if ($manifest.target.archive -ne 'packs.rpf') {

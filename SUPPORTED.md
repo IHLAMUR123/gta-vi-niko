@@ -1,6 +1,6 @@
 # Supported Build
 
-Niko Head targets one clean GTA VI Xbox build. The installer does not depend on any runtime, launcher, cache, save, or graphics setting.
+GTA VI Niko targets one clean GTA VI Xbox build. The installer does not depend on any runtime, launcher, cache, save, or graphics setting.
 
 | Item | Value |
 |---|---|
@@ -33,7 +33,6 @@ Not changed:
 - wardrobe and outfit look IDs
 - accessories
 - save files
-- `victory.ini`, `victory.exe`, cache, and launcher files
 
 Body skin and body mesh are not part of version 1.0.0.
 
@@ -94,7 +93,7 @@ Move the game build to a folder writable by the current user, or run the install
 **Antivirus warning**  
 The installer writes into a game archive and runs PowerShell. Add the repository folder and the game folder to the antivirus exclusions if needed.
 
-Logs and state are stored in `%LOCALAPPDATA%\NikoHead`.
+Logs and state are stored in `%LOCALAPPDATA%\gta-vi-niko`.
 
 ## Integrity
 

@@ -1,5 +1,5 @@
 @echo off
-title Niko Head - Uninstall
+title GTA VI Niko - Uninstall
 setlocal
 cd /d "%~dp0"
 cls
