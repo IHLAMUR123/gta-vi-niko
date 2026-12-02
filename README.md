@@ -38,11 +38,10 @@ Applies a small, verified patch to the game's `packs.rpf` so that Niko's head, f
 
 | Included | Not changed |
 | --- | --- |
-| Head and face | Clothing and outfit slots |
-| Face skin | Wardrobe and outfit look IDs |
+| Head and face | Clothing and outfit slots /for now|
+| Face skin | Wardrobe and outfit look IDs /for now |
 | Hair, beard, brows, lashes | Accessories |
 | Eyes and teeth | Save files |
-| | `victory.ini`, the launcher, cache and graphics settings |
 
 Body skin and body mesh are not part of version 1.0.0.
 

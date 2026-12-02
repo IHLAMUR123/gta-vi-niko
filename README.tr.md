@@ -38,11 +38,10 @@ Oyunun `packs.rpf` dosyasına küçük ve doğrulanmış bir yama uygular. Böyl
 
 | Değişen | Değişmeyen |
 | --- | --- |
-| Kafa ve yüz | Kıyafet ve kıyafet slotları |
-| Yüz cildi | Kıyafet kombini kimlikleri |
+| Kafa ve yüz | Kıyafet ve kıyafet slotları /şimdilik |
+| Yüz cildi | Kıyafet kombini kimlikleri /şimdilik |
 | Saç, sakal, kaş, kirpik | Aksesuarlar |
 | Göz ve diş | Kayıt dosyaları |
-| | `victory.ini`, başlatıcı, önbellek ve grafik ayarları |
 
 Vücut derisi ve vücut ağı sürüm 1.0.0'a dahil değildir.
 
